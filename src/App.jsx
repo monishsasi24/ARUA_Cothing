@@ -60,7 +60,7 @@ function App() {
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen w-full overflow-x-hidden max-w-full">
       <Navbar 
         cartCount={cartCount} 
         onCartClick={() => setIsCartOpen(true)}

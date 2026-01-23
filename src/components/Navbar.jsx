@@ -22,65 +22,155 @@ const Navbar = ({ cartCount, onCartClick, onSearch }) => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
-      className="sticky top-0 z-50 bg-gradient-to-r from-purple-600/95 via-pink-600/95 to-blue-600/95 backdrop-blur-sm border-b border-white/20 shadow-lg relative"
+      className="sticky top-0 z-50 bg-gradient-to-r from-purple-600/95 via-pink-600/95 to-blue-600/95 backdrop-blur-sm border-b border-white/20 shadow-lg relative w-full overflow-x-hidden max-w-full"
     >
-      <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between gap-4">
+      <div className="w-full px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4">
+        {/* Mobile Layout */}
+        <div className="flex md:hidden items-center justify-between gap-1 w-full min-w-0 max-w-full">
+          {/* Logo - Fixed size */}
+          <div className="flex-shrink-0">
+            <Logo />
+          </div>
+          
+          {/* Categories - Compact on Mobile */}
+          <div className="flex items-center gap-1 flex-1 min-w-0 justify-center">
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              onClick={() => setSelectedCategory('men')}
+              className={`flex items-center gap-0.5 px-1.5 py-1 rounded-full transition-all whitespace-nowrap flex-shrink-0 ${
+                selectedCategory === 'men'
+                  ? 'bg-white/30 text-white'
+                  : 'bg-white/10 text-white/80'
+              }`}
+            >
+              <Users size={12} />
+              <span className="text-[9px] font-medium">Men</span>
+            </motion.button>
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              onClick={() => setSelectedCategory('women')}
+              className={`flex items-center gap-0.5 px-1.5 py-1 rounded-full transition-all whitespace-nowrap flex-shrink-0 ${
+                selectedCategory === 'women'
+                  ? 'bg-white/30 text-white'
+                  : 'bg-white/10 text-white/80'
+              }`}
+            >
+              <Users size={12} />
+              <span className="text-[9px] font-medium">Women</span>
+            </motion.button>
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              onClick={() => setSelectedCategory('kids')}
+              className={`flex items-center gap-0.5 px-1.5 py-1 rounded-full transition-all whitespace-nowrap flex-shrink-0 ${
+                selectedCategory === 'kids'
+                  ? 'bg-white/30 text-white'
+                  : 'bg-white/10 text-white/80'
+              }`}
+            >
+              <Baby size={12} />
+              <span className="text-[9px] font-medium">Kids</span>
+            </motion.button>
+          </div>
+
+          {/* Action Icons - Search beside Wishlist, then Profile, then Cart */}
+          <div className="flex items-center gap-0.5 flex-shrink-0">
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              className="p-1.5 bg-white/20 backdrop-blur-sm rounded-full"
+              title="Wishlist"
+            >
+              <Heart size={14} className="text-white" />
+            </motion.button>
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              onClick={() => setIsSearchOpen(true)}
+              className="p-1.5 bg-white/20 backdrop-blur-sm rounded-full"
+              title="Search"
+            >
+              <Search size={14} className="text-white" />
+            </motion.button>
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              className="p-1.5 bg-white/20 backdrop-blur-sm rounded-full"
+              title="Profile"
+            >
+              <User size={14} className="text-white" />
+            </motion.button>
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              onClick={onCartClick}
+              className="relative p-1.5 bg-white/20 backdrop-blur-sm rounded-full"
+              title="Cart"
+            >
+              <ShoppingBag size={14} className="text-white" />
+              {cartCount > 0 && (
+                <motion.span
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  className="absolute -top-0.5 -right-0.5 bg-yellow-400 text-purple-900 text-[8px] rounded-full w-3.5 h-3.5 flex items-center justify-center font-semibold leading-none"
+                >
+                  {cartCount > 9 ? '9+' : cartCount}
+                </motion.span>
+              )}
+            </motion.button>
+          </div>
+        </div>
+
+        {/* Desktop Layout */}
+        <div className="hidden md:flex items-center justify-between gap-4 w-full">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="flex items-center gap-6"
+            className="flex items-center gap-4 lg:gap-6"
           >
             <Logo />
             
             {/* Category Icons: Men, Women, Kids */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 lg:gap-4">
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setSelectedCategory('men')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-full transition-all ${
+                className={`flex items-center gap-2 px-2 lg:px-3 py-2 rounded-full transition-all ${
                   selectedCategory === 'men'
                     ? 'bg-white/30 text-white'
                     : 'bg-white/10 text-white/80 hover:bg-white/20'
                 }`}
               >
-                <Users size={20} />
-                <span className="text-sm font-medium">Men</span>
+                <Users size={18} className="lg:w-5 lg:h-5" />
+                <span className="text-xs lg:text-sm font-medium">Men</span>
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setSelectedCategory('women')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-full transition-all ${
+                className={`flex items-center gap-2 px-2 lg:px-3 py-2 rounded-full transition-all ${
                   selectedCategory === 'women'
                     ? 'bg-white/30 text-white'
                     : 'bg-white/10 text-white/80 hover:bg-white/20'
                 }`}
               >
-                <Users size={20} />
-                <span className="text-sm font-medium">Women</span>
+                <Users size={18} className="lg:w-5 lg:h-5" />
+                <span className="text-xs lg:text-sm font-medium">Women</span>
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setSelectedCategory('kids')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-full transition-all ${
+                className={`flex items-center gap-2 px-2 lg:px-3 py-2 rounded-full transition-all ${
                   selectedCategory === 'kids'
                     ? 'bg-white/30 text-white'
                     : 'bg-white/10 text-white/80 hover:bg-white/20'
                 }`}
               >
-                <Baby size={20} />
-                <span className="text-sm font-medium">Kids</span>
+                <Baby size={18} className="lg:w-5 lg:h-5" />
+                <span className="text-xs lg:text-sm font-medium">Kids</span>
               </motion.button>
             </div>
           </motion.div>
 
-          <div className="flex-1" />
-
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 lg:gap-4 flex-shrink-0">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -88,7 +178,7 @@ const Navbar = ({ cartCount, onCartClick, onSearch }) => {
               className="p-2 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors"
               title="Search"
             >
-              <Search size={24} className="text-white" />
+              <Search size={20} className="lg:w-6 lg:h-6 text-white" />
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -96,7 +186,7 @@ const Navbar = ({ cartCount, onCartClick, onSearch }) => {
               className="p-2 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors"
               title="Wishlist"
             >
-              <Heart size={24} className="text-white" />
+              <Heart size={20} className="lg:w-6 lg:h-6 text-white" />
             </motion.button>
             
             <motion.button
@@ -105,7 +195,7 @@ const Navbar = ({ cartCount, onCartClick, onSearch }) => {
               className="p-2 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors"
               title="Profile"
             >
-              <User size={24} className="text-white" />
+              <User size={20} className="lg:w-6 lg:h-6 text-white" />
             </motion.button>
             
             <motion.button
@@ -115,7 +205,7 @@ const Navbar = ({ cartCount, onCartClick, onSearch }) => {
               className="relative p-2 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors"
               title="Cart"
             >
-              <ShoppingBag size={24} className="text-white" />
+              <ShoppingBag size={20} className="lg:w-6 lg:h-6 text-white" />
               {cartCount > 0 && (
                 <motion.span
                   initial={{ scale: 0 }}
@@ -135,23 +225,24 @@ const Navbar = ({ cartCount, onCartClick, onSearch }) => {
         <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
-          className="absolute left-0 right-0 top-full z-50 border-b border-white/20 bg-gradient-to-r from-purple-600/98 via-pink-600/98 to-blue-600/98 shadow-lg"
+          exit={{ opacity: 0, height: 0 }}
+          className="absolute left-0 right-0 top-full z-50 border-b border-white/20 bg-gradient-to-r from-purple-600/98 via-pink-600/98 to-blue-600/98 shadow-lg w-full"
         >
           <motion.form
             onSubmit={handleSearch}
-            className="max-w-2xl mx-auto px-6 py-4"
+            className="max-w-2xl mx-auto px-2 sm:px-4 md:px-6 py-3 md:py-4"
           >
-            <div className="flex flex-col bg-[#F5F5F5] border border-gray-200 rounded-lg overflow-hidden">
+            <div className="flex flex-col bg-[#F5F5F5] border border-gray-200 overflow-hidden">
               <div className="flex items-center">
-                <div className="px-4 py-3 bg-[#F5F5F5] border-r border-gray-300">
-                  <Search size={20} className="text-[#7A7088]" />
+                <div className="px-3 sm:px-4 py-2 sm:py-3 bg-[#F5F5F5] border-r border-gray-300">
+                  <Search size={18} className="sm:w-5 sm:h-5 text-[#7A7088]" />
                 </div>
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search for products, brands and more"
-                  className="flex-1 px-4 py-3 bg-[#F5F5F5] text-[#707070] placeholder-[#707070] focus:outline-none"
+                  className="flex-1 px-2 sm:px-4 py-2 sm:py-3 bg-[#F5F5F5] text-sm sm:text-base text-[#707070] placeholder-[#707070] focus:outline-none"
                   autoFocus
                 />
                 <button
@@ -160,13 +251,13 @@ const Navbar = ({ cartCount, onCartClick, onSearch }) => {
                     setIsSearchOpen(false);
                     setSearchQuery('');
                   }}
-                  className="px-3 py-3 text-[#707070] hover:text-[#7A7088] transition-colors"
+                  className="px-2 sm:px-3 py-2 sm:py-3 text-[#707070] hover:text-[#7A7088] transition-colors"
                 >
-                  <X size={20} />
+                  <X size={18} className="sm:w-5 sm:h-5" />
                 </button>
               </div>
-              <div className="px-4 py-2 border-t border-gray-200">
-                <p className="text-xs text-[#707070] italic">Search what you heart desires</p>
+              <div className="px-3 sm:px-4 py-1.5 sm:py-2 border-t border-gray-200">
+                <p className="text-[10px] sm:text-xs text-[#707070] italic">Search what you heart desires</p>
               </div>
             </div>
           </motion.form>
