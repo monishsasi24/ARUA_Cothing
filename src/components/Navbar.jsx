@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ShoppingBag, Search, X, Heart, User } from 'lucide-react';
+import { ShoppingBag, Search, X, Heart, User, Menu } from 'lucide-react';
 import { Users, Baby } from 'lucide-react';
 import Logo from './Logo';
 
@@ -8,6 +8,7 @@ const Navbar = ({ cartCount, onCartClick, onSearch }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -26,94 +27,139 @@ const Navbar = ({ cartCount, onCartClick, onSearch }) => {
     >
       <div className="w-full px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4">
         {/* Mobile Layout */}
-        <div className="flex md:hidden items-center justify-between gap-1 w-full min-w-0 max-w-full">
-          {/* Logo - Fixed size */}
-          <div className="flex-shrink-0">
-            <Logo />
-          </div>
-          
-          {/* Categories - Compact on Mobile */}
-          <div className="flex items-center gap-1 flex-1 min-w-0 justify-center">
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setSelectedCategory('men')}
-              className={`flex items-center gap-0.5 px-1.5 py-1 rounded-full transition-all whitespace-nowrap flex-shrink-0 ${
-                selectedCategory === 'men'
-                  ? 'bg-white/30 text-white'
-                  : 'bg-white/10 text-white/80'
-              }`}
-            >
-              <Users size={12} />
-              <span className="text-[9px] font-medium">Men</span>
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setSelectedCategory('women')}
-              className={`flex items-center gap-0.5 px-1.5 py-1 rounded-full transition-all whitespace-nowrap flex-shrink-0 ${
-                selectedCategory === 'women'
-                  ? 'bg-white/30 text-white'
-                  : 'bg-white/10 text-white/80'
-              }`}
-            >
-              <Users size={12} />
-              <span className="text-[9px] font-medium">Women</span>
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setSelectedCategory('kids')}
-              className={`flex items-center gap-0.5 px-1.5 py-1 rounded-full transition-all whitespace-nowrap flex-shrink-0 ${
-                selectedCategory === 'kids'
-                  ? 'bg-white/30 text-white'
-                  : 'bg-white/10 text-white/80'
-              }`}
-            >
-              <Baby size={12} />
-              <span className="text-[9px] font-medium">Kids</span>
-            </motion.button>
+        <div className="md:hidden w-full">
+          {/* Phone-first header row: logo always visible + cart always visible */}
+          <div className="grid grid-cols-[auto,1fr,auto] items-center gap-2 w-full min-w-0">
+            <div className="flex items-center flex-shrink-0">
+              <Logo />
+            </div>
+
+            <div className="flex items-center justify-center min-w-0">
+              <motion.button
+                whileTap={{ scale: 0.9 }}
+                onClick={() => setIsMobileMenuOpen((v) => !v)}
+                className="px-2 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-white/90 text-xs font-medium flex items-center gap-1.5 max-w-full"
+                aria-label="Open menu"
+                aria-expanded={isMobileMenuOpen}
+              >
+                <Menu size={14} className="text-white" />
+                <span className="truncate">Menu</span>
+              </motion.button>
+            </div>
+
+            <div className="flex items-center justify-end gap-1 flex-shrink-0">
+              <motion.button
+                whileTap={{ scale: 0.9 }}
+                onClick={() => setIsSearchOpen(true)}
+                className="p-1.5 bg-white/20 backdrop-blur-sm rounded-full"
+                title="Search"
+              >
+                <Search size={14} className="text-white" />
+              </motion.button>
+
+              <motion.button
+                whileTap={{ scale: 0.9 }}
+                onClick={onCartClick}
+                className="relative p-1.5 bg-white/20 backdrop-blur-sm rounded-full"
+                title="Cart"
+              >
+                <ShoppingBag size={14} className="text-white" />
+                {cartCount > 0 && (
+                  <motion.span
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    className="absolute -top-0.5 -right-0.5 bg-yellow-400 text-purple-900 text-[8px] rounded-full w-3.5 h-3.5 flex items-center justify-center font-semibold leading-none"
+                  >
+                    {cartCount > 9 ? '9+' : cartCount}
+                  </motion.span>
+                )}
+              </motion.button>
+            </div>
           </div>
 
-          {/* Action Icons - Search beside Wishlist, then Profile, then Cart */}
-          <div className="flex items-center gap-0.5 flex-shrink-0">
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              className="p-1.5 bg-white/20 backdrop-blur-sm rounded-full"
-              title="Wishlist"
-            >
-              <Heart size={14} className="text-white" />
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setIsSearchOpen(true)}
-              className="p-1.5 bg-white/20 backdrop-blur-sm rounded-full"
-              title="Search"
-            >
-              <Search size={14} className="text-white" />
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              className="p-1.5 bg-white/20 backdrop-blur-sm rounded-full"
-              title="Profile"
-            >
-              <User size={14} className="text-white" />
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={onCartClick}
-              className="relative p-1.5 bg-white/20 backdrop-blur-sm rounded-full"
-              title="Cart"
-            >
-              <ShoppingBag size={14} className="text-white" />
-              {cartCount > 0 && (
-                <motion.span
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  className="absolute -top-0.5 -right-0.5 bg-yellow-400 text-purple-900 text-[8px] rounded-full w-3.5 h-3.5 flex items-center justify-center font-semibold leading-none"
+          {/* Collapsible mobile menu (categories + extra widgets) */}
+          {isMobileMenuOpen && (
+            <div className="mt-2 rounded-xl bg-white/10 border border-white/20 backdrop-blur-sm p-2">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <p className="text-white/90 text-xs font-semibold">Shop</p>
+                <button
+                  type="button"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="p-1.5 bg-white/20 rounded-full"
+                  aria-label="Close menu"
                 >
-                  {cartCount > 9 ? '9+' : cartCount}
-                </motion.span>
-              )}
-            </motion.button>
-          </div>
+                  <X size={14} className="text-white" />
+                </button>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                <motion.button
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => {
+                    setSelectedCategory('men');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`flex items-center gap-1.5 px-2.5 py-2 rounded-full transition-all ${
+                    selectedCategory === 'men'
+                      ? 'bg-white/30 text-white'
+                      : 'bg-white/10 text-white/90'
+                  }`}
+                >
+                  <Users size={14} />
+                  <span className="text-xs font-medium">Men</span>
+                </motion.button>
+                <motion.button
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => {
+                    setSelectedCategory('women');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`flex items-center gap-1.5 px-2.5 py-2 rounded-full transition-all ${
+                    selectedCategory === 'women'
+                      ? 'bg-white/30 text-white'
+                      : 'bg-white/10 text-white/90'
+                  }`}
+                >
+                  <Users size={14} />
+                  <span className="text-xs font-medium">Women</span>
+                </motion.button>
+                <motion.button
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => {
+                    setSelectedCategory('kids');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`flex items-center gap-1.5 px-2.5 py-2 rounded-full transition-all ${
+                    selectedCategory === 'kids'
+                      ? 'bg-white/30 text-white'
+                      : 'bg-white/10 text-white/90'
+                  }`}
+                >
+                  <Baby size={14} />
+                  <span className="text-xs font-medium">Kids</span>
+                </motion.button>
+              </div>
+
+              <div className="mt-2 pt-2 border-t border-white/20 flex items-center gap-2">
+                <motion.button
+                  whileTap={{ scale: 0.95 }}
+                  className="flex items-center gap-1.5 px-2.5 py-2 bg-white/10 rounded-full text-white/90 text-xs font-medium"
+                  title="Wishlist"
+                >
+                  <Heart size={14} />
+                  <span>Wishlist</span>
+                </motion.button>
+                <motion.button
+                  whileTap={{ scale: 0.95 }}
+                  className="flex items-center gap-1.5 px-2.5 py-2 bg-white/10 rounded-full text-white/90 text-xs font-medium"
+                  title="Profile"
+                >
+                  <User size={14} />
+                  <span>Profile</span>
+                </motion.button>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Desktop Layout */}
